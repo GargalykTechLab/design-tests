@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Advanced setup - Claude Code Docs</title>
+  <meta name="description" content="System requirements, platform-specific installation, version management, and uninstallation for Claude Code.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FDFDF7">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://assets.claude.ai" crossorigin>
+  <link rel="preconnect" href="https://code.claude.com" crossorigin>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ccdocs-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== SVG sprite ========== -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <line x1="16" y1="4.8" x2="16" y2="13.2"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(30 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(60 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(90 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(120 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(150 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(180 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(210 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(240 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(270 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(300 16 16)"/>
+        <line x1="16" y1="4.8" x2="16" y2="13.2" transform="rotate(330 16 16)"/>
+      </g>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.2 4.2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h14"/><path d="m13 6.2 5.8 5.8-5.8 5.8"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19.5v-14"/><path d="m5.8 11.5 6.2-6.2 6.2 6.2"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.8 12.8 9l5.2 1.8-5.2 1.8L11 17.8 9.2 12.6 4 10.8 9.2 9 11 3.8Z"/><path d="m18.6 14.6.8 2.2 2.1.8-2.1.8-.8 2.2-.8-2.2-2.1-.8 2.1-.8.8-2.2Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H15"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7v.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.4 6.5h.2M4.4 12h.2M4.4 17.5h.2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16.5" rx="2.2"/><path d="M9.2 4.5V3.6A1.4 1.4 0 0 1 10.6 2.2h2.8a1.4 1.4 0 0 1 1.4 1.4v.9"/><path d="M9.5 11h5M9.5 14.8h5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.6 18.2h4.8M10.4 21h3.2"/><path d="M12 3a6.2 6.2 0 0 0-3.8 11.1c.7.5 1.1 1.3 1.2 2.2h5.2c.1-.9.5-1.7 1.2-2.2A6.2 6.2 0 0 0 12 3Z"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.6 21.4 19.8H2.6L12 3.6Z"/><path d="M12 9.4v4.4"/><path d="M12 16.7v.2"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="18.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4.2 4.2 0 0 0 5.9 0l2.9-2.9a4.2 4.2 0 0 0-5.9-5.9l-1.1 1.1"/><path d="M13.8 10.2a4.2 4.2 0 0 0-5.9 0L5 13.1a4.2 4.2 0 0 0 5.9 5.9l1.1-1.1"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 4.5H19.5V10.5"/><path d="M19.5 4.5 11 13"/><path d="M18 14.2V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h3.8"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></symbol>
+    <symbol id="i-x-social" viewBox="0 0 24 24"><path d="M4 4l7.2 9.3L4.4 20h1.9l5.6-5.6 4.4 5.6H20l-7.5-9.7L18.9 4h-1.9l-5.1 5.1L8 4H4Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M5 9v10M5 5.4v.2M10 19v-6.2a3.2 3.2 0 0 1 6.4 0V19M10 9.2V19" stroke-width="1.9"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- ========== HEADER ========== -->
+  <header id="navbar">
+    <div class="navbar-bg" aria-hidden="true"></div>
+    <div class="topbar">
+      <div class="topbar-row">
+        <div class="brand-wrap">
+          <a class="brand" href="#top" aria-label="Claude Code Docs home">
+            <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+            <span class="brand-name">Claude Code Docs</span>
+          </a>
+          <div class="dd lang-dd">
+            <button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+              <span>English</span>
+              <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="menu" role="menu" aria-label="Language">
+              <a class="menu-item is-selected" role="menuitemradio" aria-checked="true" href="#top">English</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/ru/setup" target="_blank" rel="noopener noreferrer">Русский <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-zone">
+          <button class="ctl-btn search-trigger" type="button" id="searchTrigger" aria-label="Search documentation">
+            <span class="ctl-left">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <span class="ctl-label">Search...</span>
+            </span>
+            <kbd class="ctl-kbd">Ctrl K</kbd>
+          </button>
+          <button class="ctl-btn assistant-trigger" type="button" data-focus-ask aria-label="Ask Assistant">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <span class="ctl-label">Ask Assistant</span>
+            <kbd class="ctl-kbd">Ctrl+I</kbd>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <a class="toplink" href="https://platform.claude.com/" target="_blank" rel="noopener noreferrer">Claude Developer Platform</a>
+          <a class="btn-open" href="https://claude.ai/code" target="_blank" rel="noopener noreferrer">
+            <span>Open Claude Code</span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </a>
+          <button class="icon-btn theme-toggle" type="button" id="themeToggle" aria-label="Switch color theme">
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          </button>
+        </div>
+
+        <div class="mobile-actions">
+          <button class="icon-btn" type="button" data-open-search aria-label="Search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          </button>
+          <button class="icon-btn" type="button" data-focus-ask aria-label="Ask Assistant">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          </button>
+          <div class="dd">
+            <button class="icon-btn" type="button" aria-label="More options" aria-haspopup="menu" aria-expanded="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-dots"/></svg>
+            </button>
+            <div class="menu menu-right" role="menu">
+              <button class="menu-item" type="button" role="menuitem" data-copy="link">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-link"/></svg> Copy page link
+              </button>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg> View original page
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabsbar-row">
+        <button class="icon-btn mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="drawer">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+
+        <nav class="top-tabs" aria-label="Documentation sections">
+          <div class="dd tab-dd">
+            <button class="tab-link" type="button" aria-haspopup="menu" aria-expanded="false">Getting started <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <div class="menu" role="menu">
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Overview</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener noreferrer">Quickstart</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/terminal-guide" target="_blank" rel="noopener noreferrer">Terminal guide</a>
+            </div>
+          </div>
+          <div class="dd tab-dd">
+            <button class="tab-link" type="button" aria-haspopup="menu" aria-expanded="false">Build with Claude Code <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <div class="menu" role="menu">
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener noreferrer">Desktop app</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/claude-code-on-the-web" target="_blank" rel="noopener noreferrer">Claude Code on the web</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">MCP</a>
+            </div>
+          </div>
+          <div class="dd tab-dd">
+            <button class="tab-link" type="button" aria-haspopup="menu" aria-expanded="false">Plugins <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <div class="menu" role="menu">
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/plugins" target="_blank" rel="noopener noreferrer">Plugins</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/plugin-evals" target="_blank" rel="noopener noreferrer">Plugin evals</a>
+            </div>
+          </div>
+          <div class="dd tab-dd is-active">
+            <button class="tab-link is-active" type="button" aria-haspopup="menu" aria-expanded="false">Administration <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <div class="menu" role="menu">
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/admin-setup" target="_blank" rel="noopener noreferrer">Administration overview</a>
+              <a class="menu-item is-selected" role="menuitem" href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">Advanced setup</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener noreferrer">Authentication</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/managed-settings" target="_blank" rel="noopener noreferrer">Managed settings</a>
+            </div>
+          </div>
+          <div class="dd tab-dd">
+            <button class="tab-link" type="button" aria-haspopup="menu" aria-expanded="false">Configuration <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <div class="menu" role="menu">
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">Settings</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener noreferrer">Environment variables</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">Hooks</a>
+            </div>
+          </div>
+          <div class="dd tab-dd">
+            <button class="tab-link" type="button" aria-haspopup="menu" aria-expanded="false">Reference <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <div class="menu" role="menu">
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">CLI reference</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/tools-reference" target="_blank" rel="noopener noreferrer">Tools reference</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/troubleshooting" target="_blank" rel="noopener noreferrer">Troubleshooting</a>
+            </div>
+          </div>
+          <div class="dd tab-dd">
+            <button class="tab-link" type="button" aria-haspopup="menu" aria-expanded="false">Agent SDK <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <div class="menu" role="menu">
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener noreferrer">Agent SDK overview</a>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/agent-sdk/quickstart" target="_blank" rel="noopener noreferrer">Agent SDK quickstart</a>
+            </div>
+          </div>
+          <a class="tab-link" href="https://code.claude.com/docs/en/resources" target="_blank" rel="noopener noreferrer">Resources</a>
+        </nav>
+
+        <nav class="mobile-breadcrumb" aria-label="Breadcrumb">
+          <a href="#top">Setup and access</a>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+          <span aria-current="page">Advanced setup</span>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== LAYOUT ========== -->
+  <div class="layout" id="top">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Docs navigation">
+      <nav aria-label="Pages">
+        <div class="sb-group">
+          <p class="sb-title">Setup and access</p>
+          <ul>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/admin-setup" target="_blank" rel="noopener noreferrer">Administration overview</a></li>
+            <li><a class="sb-link is-active" href="#top" aria-current="page">Advanced setup</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener noreferrer">Authentication</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/managed-settings" target="_blank" rel="noopener noreferrer">Managed settings</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/server-managed-settings" target="_blank" rel="noopener noreferrer">Server-managed settings</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/network-config" target="_blank" rel="noopener noreferrer">Network configuration</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/security" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/iam" target="_blank" rel="noopener noreferrer">Identity and access management</a></li>
+          </ul>
+        </div>
+        <div class="sb-group">
+          <p class="sb-title">Deployment</p>
+          <ul>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/third-party-integrations" target="_blank" rel="noopener noreferrer">Overview</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/amazon-bedrock" target="_blank" rel="noopener noreferrer">Amazon Bedrock</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/google-vertex-ai" target="_blank" rel="noopener noreferrer">Google Cloud's Agent Platform</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/microsoft-foundry" target="_blank" rel="noopener noreferrer">Microsoft Foundry</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/network-config" target="_blank" rel="noopener noreferrer">Network configuration</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/devcontainer" target="_blank" rel="noopener noreferrer">Devcontainers</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/monitoring-usage" target="_blank" rel="noopener noreferrer">Monitoring</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Costs</a></li>
+          </ul>
+        </div>
+        <div class="sb-group">
+          <p class="sb-title">Configuration</p>
+          <ul>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">Settings</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener noreferrer">Environment variables</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">Memory</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">Permissions</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">Hooks</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">MCP</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/statusline" target="_blank" rel="noopener noreferrer">Status line</a></li>
+            <li><a class="sb-link" href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">CLI reference</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main" id="content">
+      <div class="page-header">
+        <p class="eyebrow">Setup and access</p>
+        <h1>Advanced setup</h1>
+        <p class="lead">System requirements, platform-specific installation, version management, and uninstallation for Claude Code.</p>
+        <div class="page-actions">
+          <div class="dd copy-dd" id="copyDd">
+            <div class="copy-split">
+              <button class="copy-main" type="button" id="copyPageBtn">
+                <svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg>
+                <span class="copy-label">Copy page</span>
+              </button>
+              <button class="copy-caret" type="button" id="copyCaret" aria-label="More copy options" aria-haspopup="menu" aria-expanded="false">
+                <svg class="icon chevron-down" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </div>
+            <div class="menu menu-right" role="menu" aria-label="Copy options">
+              <button class="menu-item" type="button" role="menuitem" data-copy="markdown">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"/></svg> Copy page as Markdown
+              </button>
+              <button class="menu-item" type="button" role="menuitem" data-copy="link">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-link"/></svg> Copy page link
+              </button>
+              <a class="menu-item" role="menuitem" href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg> View original page
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <article class="prose" id="article">
+        <p>This page covers system requirements, platform-specific installation details, updates, and uninstallation. For a guided walkthrough of your first session, see the <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener noreferrer">quickstart</a>. If you've never used a terminal before, see the <a href="https://code.claude.com/docs/en/terminal-guide" target="_blank" rel="noopener noreferrer">terminal guide</a>.</p>
+
+        <h2 id="system-requirements">System requirements</h2>
+        <p>Claude Code runs on the following platforms and configurations:</p>
+        <ul>
+          <li><strong>Operating system</strong>:
+            <ul>
+              <li>macOS 13.0+</li>
+              <li>Windows 10 1809+ or Windows Server 2019+</li>
+              <li>Ubuntu 20.04+</li>
+              <li>Debian 10+</li>
+              <li>Alpine Linux 3.19+</li>
+            </ul>
+          </li>
+          <li><strong>Hardware</strong>: 4 GB+ RAM, x64 or ARM64 processor</li>
+          <li><strong>Network</strong>: internet connection required. See <a href="https://code.claude.com/docs/en/network-config#network-access-requirements" target="_blank" rel="noopener noreferrer">network configuration</a>.</li>
+          <li><strong>Shell</strong>: Bash, Zsh, PowerShell, or CMD.</li>
+          <li><strong>Location</strong>: <a href="https://www.anthropic.com/supported-countries" target="_blank" rel="noopener noreferrer">Anthropic supported countries</a></li>
+        </ul>
+
+        <h3 id="additional-dependencies">Additional dependencies</h3>
+        <ul>
+          <li><strong>ripgrep</strong>: usually included with Claude Code. If search fails, see <a href="https://code.claude.com/docs/en/troubleshooting#search-and-discovery-issues" target="_blank" rel="noopener noreferrer">search troubleshooting</a>.</li>
+          <li><strong>Git</strong>: optional. If git is installed, <code>claude plugin eval</code> requires 2.31 or later. Uploads of a local repository to a cloud session from macOS, Linux, or WSL need git 2.31 or later. Run <code>git --version</code> to see your version.</li>
+        </ul>
+
+        <h2 id="install-claude-code">Install Claude Code</h2>
+        <aside class="callout callout-tip" role="note">
+          <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#i-bulb"/></svg></span>
+          <div class="callout-body">
+            <p>Prefer a graphical interface? The <a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener noreferrer">Desktop app</a> lets you use Claude Code without the terminal. Download it for <a href="https://claude.ai/claude-code/desktop-download?platform=mac" target="_blank" rel="noopener noreferrer">macOS</a>, <a href="https://claude.ai/claude-code/desktop-download?platform=win" target="_blank" rel="noopener noreferrer">Windows</a>, or <a href="https://code.claude.com/docs/en/desktop-linux" target="_blank" rel="noopener noreferrer">Linux</a>.</p>
+          </div>
+        </aside>
+        <p>To install Claude Code, open a terminal and run the command for your system. If you haven't used a terminal before, the <a href="https://code.claude.com/docs/en/terminal-guide" target="_blank" rel="noopener noreferrer">terminal guide</a> shows how to open one and paste the command.</p>
+
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Installation method">
+            <button class="tab" type="button" role="tab" id="t1-native" aria-controls="p1-native" aria-selected="true">Native Install (Recommended)</button>
+            <button class="tab" type="button" role="tab" id="t1-homebrew" aria-controls="p1-homebrew" aria-selected="false" tabindex="-1">Homebrew</button>
+            <button class="tab" type="button" role="tab" id="t1-winget" aria-controls="p1-winget" aria-selected="false" tabindex="-1">WinGet</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="p1-native" aria-labelledby="t1-native">
+            <p><strong>macOS, Linux, WSL:</strong></p>
+            <div class="code-block" data-lang="bash">
+              <pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+            <p>On Windows, your prompt shows <code>PS C:\</code> when you're in PowerShell and <code>C:\</code> without the <code>PS</code> when you're in CMD.</p>
+            <p><strong>Windows PowerShell:</strong></p>
+            <div class="code-block" data-lang="powershell">
+              <pre><code class="language-powershell">irm https://claude.ai/install.ps1 | iex</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="powershell" aria-label="Language: powershell"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+            <p><strong>Windows CMD:</strong></p>
+            <div class="code-block" data-lang="batch">
+              <pre><code class="language-batch">curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="batch" aria-label="Language: batch"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+            <p>The install command shows no progress while it downloads Claude Code. When the installer finishes, open a new terminal window and run <code>claude --version</code>. A working installation prints a version number. If your shell says <code>claude</code> isn't found or isn't recognized, the install directory isn't on your PATH yet: see <a href="https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation" target="_blank" rel="noopener noreferrer">Fix your PATH</a>.</p>
+            <p>If you see <code>The token '&amp;&amp;' is not a valid statement separator</code>, you're in PowerShell, not CMD. If you see <code>'irm' is not recognized as an internal or external command</code>, you're in CMD, not PowerShell.</p>
+            <p>If the install command fails with <code>syntax error near unexpected token '&lt;'</code>, a <code>403</code>, or any other error, see <a href="https://code.claude.com/docs/en/troubleshoot-install#find-your-error" target="_blank" rel="noopener noreferrer">Troubleshoot installation</a> to match the error to a fix and for alternative install methods.</p>
+            <p><a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener noreferrer">Git for Windows</a> is recommended on native Windows so Claude Code can use the Bash tool. If Git for Windows is not installed, Claude Code uses PowerShell as the shell tool instead. WSL setups do not need Git for Windows.</p>
+            <aside class="callout callout-note" role="note">
+              <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+              <div class="callout-body">
+                <p>Native installations automatically update in the background to keep you on the latest version.</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="p1-homebrew" aria-labelledby="t1-homebrew" hidden>
+            <div class="code-block" data-lang="bash">
+              <pre><code class="language-bash">brew install --cask claude-code</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+            <p>Homebrew offers two casks. <code>claude-code</code> tracks the stable release channel, which is typically about a week behind and skips releases with major regressions. <code>claude-code@latest</code> tracks the latest channel and receives new versions as soon as they ship.</p>
+            <aside class="callout callout-note" role="note">
+              <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+              <div class="callout-body">
+                <p>Homebrew installations do not auto-update. Run <code>brew upgrade claude-code</code> or <code>brew upgrade claude-code@latest</code>, depending on which cask you installed, to get the latest features and security fixes.</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="p1-winget" aria-labelledby="t1-winget" hidden>
+            <div class="code-block" data-lang="powershell">
+              <pre><code class="language-powershell">winget install Anthropic.ClaudeCode</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="powershell" aria-label="Language: powershell"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+            <aside class="callout callout-note" role="note">
+              <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+              <div class="callout-body">
+                <p>WinGet installations do not auto-update. Run <code>winget upgrade Anthropic.ClaudeCode</code> periodically to get the latest features and security fixes.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <p>You can also install with <a href="#install-with-linux-package-managers">apt, dnf, or apk</a> on Debian, Fedora, RHEL, and Alpine.</p>
+        <p>After installation completes, open a terminal in the project you want to work in and start Claude Code:</p>
+        <div class="code-block" data-lang="bash">
+          <pre><code class="language-bash">claude</code></pre>
+          <div class="code-actions">
+            <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+            <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+            <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+          </div>
+        </div>
+        <p>Claude Code opens an interactive session in your terminal.</p>
+        <p>If you encounter any issues during installation, see <a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener noreferrer">Troubleshoot installation and login</a>.</p>
+
+        <h3 id="set-up-on-windows">Set up on Windows</h3>
+        <p>You can run Claude Code natively on Windows or inside WSL. Pick based on where your projects are located and which features you need:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Option</th><th>Requires</th><th><a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener noreferrer">Sandboxing</a></th><th>When to use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="#install-on-native-windows">Native Windows</a></td><td>None; <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener noreferrer">Git for Windows</a> is optional</td><td>Not supported</td><td>Windows-native projects and tools</td></tr>
+              <tr><td><a href="#install-in-wsl">WSL 2</a></td><td>WSL 2 enabled</td><td>Supported</td><td>Linux toolchains or sandboxed command execution</td></tr>
+              <tr><td><a href="#install-in-wsl">WSL 1</a></td><td>WSL 1 enabled</td><td>Not supported</td><td>If WSL 2 is unavailable</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 id="install-on-native-windows">Install on native Windows</h4>
+        <p>Run the <a href="#install-claude-code">install command</a> from PowerShell or CMD. You do not need to run as Administrator. Installing <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener noreferrer">Git for Windows</a> is optional. It provides Git Bash, which the <a href="https://code.claude.com/docs/en/tools-reference#bash-tool-behavior" target="_blank" rel="noopener noreferrer">Bash tool</a> and the <a href="https://code.claude.com/docs/en/tools-reference#monitor-tool" target="_blank" rel="noopener noreferrer">Monitor tool</a> need.</p>
+        <p>Whether you install from PowerShell or CMD only affects which install command you run. Your prompt shows <code>PS C:\Users\YourName&gt;</code> in PowerShell and <code>C:\Users\YourName&gt;</code> without the <code>PS</code> in CMD. If you're new to the terminal, the <a href="https://code.claude.com/docs/en/terminal-guide#windows" target="_blank" rel="noopener noreferrer">terminal guide</a> walks through each step.</p>
+        <p>After installation, launch <code>claude</code> from any terminal.</p>
+        <ul>
+          <li><strong>Without Git for Windows</strong>, Claude Code runs shell commands via the <a href="https://code.claude.com/docs/en/tools-reference#powershell-tool" target="_blank" rel="noopener noreferrer">PowerShell tool</a>.</li>
+          <li><strong>With Git for Windows</strong>, Claude Code uses Git Bash for the <a href="https://code.claude.com/docs/en/tools-reference#bash-tool-behavior" target="_blank" rel="noopener noreferrer">Bash tool</a>. If Claude Code can't find Git Bash, set the path in your <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">settings.json file</a>:
+            <div class="code-block" data-lang="json">
+              <pre><code class="language-json">{
+  "env": {
+    "CLAUDE_CODE_GIT_BASH_PATH": "C:\\Program Files\\Git\\bin\\bash.exe"
+  }
+}</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="json" aria-label="Language: json"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this code" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <p>When Git for Windows is installed, the PowerShell tool is available alongside Bash: on by default for claude.ai and Console accounts, and enabled with <code>CLAUDE_CODE_USE_POWERSHELL_TOOL=1</code> in Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry sessions. Set it to <code>0</code> to turn the tool off. See <a href="https://code.claude.com/docs/en/tools-reference#powershell-tool" target="_blank" rel="noopener noreferrer">PowerShell tool</a> for setup and limitations.</p>
+
+        <h4 id="install-in-wsl">Install in WSL</h4>
+        <p>Open your WSL distribution and run the Linux installer from the <a href="#install-claude-code">install instructions</a>. You install and launch <code>claude</code> inside the WSL terminal, not from PowerShell or CMD.</p>
+
+        <h3 id="alpine-linux-and-musl-based-distributions">Alpine Linux and musl-based distributions</h3>
+        <p>On Alpine and other musl-based distributions, the <a href="#install-claude-code">install command</a> requires <code>bash</code> and <code>curl</code>, and Claude Code itself requires <code>bash</code> or <code>zsh</code>. Alpine doesn't include <code>bash</code> or <code>curl</code> by default, so the documented install command fails with a <code>not found</code> error until you install them.</p>
+        <p>This example installs the required packages on Alpine:</p>
+        <div class="code-block" data-lang="bash">
+          <pre><code class="language-bash">apk add bash curl</code></pre>
+          <div class="code-actions">
+            <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+            <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+            <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+          </div>
+        </div>
+
+        <h2 id="verify-your-installation">Verify your installation</h2>
+        <p>After installing, confirm Claude Code is working:</p>
+        <div class="code-block" data-lang="bash">
+          <pre><code class="language-bash">claude --version</code></pre>
+          <div class="code-actions">
+            <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+            <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+            <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+          </div>
+        </div>
+        <p>A working installation prints a version number such as <code>2.1.211 (Claude Code)</code>.</p>
+        <p>If this fails with <code>command not found</code> or another error, see <a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener noreferrer">Troubleshoot installation and login</a>.</p>
+        <p>For a more detailed check of your installation and configuration, run <a href="https://code.claude.com/docs/en/troubleshooting#get-more-help" target="_blank" rel="noopener noreferrer"><code>claude doctor</code></a>:</p>
+        <div class="code-block" data-lang="bash">
+          <pre><code class="language-bash">claude doctor</code></pre>
+          <div class="code-actions">
+            <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+            <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+            <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+          </div>
+        </div>
+        <p><code>claude doctor</code> prints read-only installation and settings diagnostics without starting a session, including install health, settings-file validation errors, and any warnings with suggested fixes.</p>
+
+        <h2 id="authenticate">Authenticate</h2>
+        <p>Claude Code requires a Pro, Max, Ultra, Team, Enterprise, or Console account. The free claude.ai plan does not include Claude Code access. You can also use Claude Code with a third-party API provider like <a href="https://code.claude.com/docs/en/amazon-bedrock" target="_blank" rel="noopener noreferrer">Amazon Bedrock</a>, <a href="https://code.claude.com/docs/en/google-vertex-ai" target="_blank" rel="noopener noreferrer">Google Cloud's Agent Platform</a>, or <a href="https://code.claude.com/docs/en/microsoft-foundry" target="_blank" rel="noopener noreferrer">Microsoft Foundry</a>.</p>
+        <p>After installing, log in by running <code>claude</code> and following the browser prompts. If you've set the <code>ANTHROPIC_API_KEY</code> environment variable and you approve the key when Claude Code asks whether to use it, Claude Code skips the login prompt. See <a href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener noreferrer">Authentication</a> for all account types and team setup options.</p>
+
+        <h2 id="update-claude-code">Update Claude Code</h2>
+        <p>Native installations automatically update in the background. You can <a href="#configure-release-channel">configure the release channel</a> to control whether you receive updates immediately or on a delayed stable schedule, or <a href="#disable-auto-updates">disable auto-updates</a> entirely. Homebrew, WinGet, and <a href="#install-with-linux-package-managers">Linux package manager</a> installations require manual updates by default.</p>
+
+        <h3 id="auto-updates">Auto-updates</h3>
+        <p>Claude Code checks for updates on startup and periodically while running. Updates download and install in the background, then take effect the next time you start Claude Code.</p>
+        <p>Run <code>claude doctor</code> in your shell to see the result of the last update attempt Claude Code recorded. On a native installation, if it reports a failed attempt, see <a href="https://code.claude.com/docs/en/troubleshoot-install#auto-update-failed" target="_blank" rel="noopener noreferrer"><code>Auto-update failed</code> in the session footer</a> for what to do next.</p>
+        <p>If an npm global install can't auto-update because the npm global directory isn't writable, Claude Code shows a one-time notice at startup, and <code>claude doctor</code> lists the available fixes. See <a href="https://code.claude.com/docs/en/troubleshoot-install#permission-errors-during-installation" target="_blank" rel="noopener noreferrer">permission errors during installation</a> for details.</p>
+        <aside class="callout callout-note" role="note">
+          <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+          <div class="callout-body">
+            <p>Homebrew, WinGet, apt, dnf, and apk installations do not auto-update by default; see below to opt in for Homebrew and WinGet. To upgrade Homebrew manually, run <code>brew upgrade claude-code</code> or <code>brew upgrade claude-code@latest</code>, depending on which cask you installed. For WinGet, run <code>winget upgrade Anthropic.ClaudeCode</code>. For Linux package managers, see the upgrade commands in <a href="#install-with-linux-package-managers">Install with Linux package managers</a>.</p>
+            <p>To have Claude Code run the upgrade command for you on Homebrew or WinGet, set <a href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener noreferrer"><code>CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE</code></a> to <code>1</code>. Claude Code then runs the upgrade in the background when a new version is available and shows a restart prompt on success. The upgrade targets only the Claude Code package and does not affect other software you have installed.</p>
+            <p>On WinGet the upgrade may fail while Claude Code is running because Windows locks the executable. In that case Claude Code shows the manual command instead. apt, dnf, and apk continue to require a manual upgrade because those commands need elevated privileges.</p>
+            <p><strong>Known issue:</strong> Claude Code may notify you of updates before the new version is available in these package managers. If an upgrade fails, wait and try again later.</p>
+            <p>Homebrew keeps old versions on disk after upgrades. Run <code>brew cleanup</code> periodically to reclaim disk space.</p>
+          </div>
+        </aside>
+
+        <h3 id="configure-release-channel">Configure release channel</h3>
+        <p>Control which release channel Claude Code follows for auto-updates and <code>claude update</code> with the <code>autoUpdatesChannel</code> setting:</p>
+        <ul>
+          <li><code>"latest"</code>, the default: receive new features as soon as they're released</li>
+          <li><code>"stable"</code>: use a version that is typically about one week old, skipping releases with major regressions</li>
+        </ul>
+        <p>Configure this via <code>/config</code> → <strong>Auto-update channel</strong>, or add it to your <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">settings.json file</a>:</p>
+        <div class="code-block" data-lang="json">
+          <pre><code class="language-json">{
+  "autoUpdatesChannel": "stable"
+}</code></pre>
+          <div class="code-actions">
+            <button class="code-btn" type="button" data-code-info data-tip="json" aria-label="Language: json"><svg class="icon"><use href="#i-info"/></svg></button>
+            <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+            <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this code" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+          </div>
+        </div>
+        <p>If you choose the stable channel, a native installation can move down to a version that's older than yours. To avoid the downgrade, also <a href="#pin-a-minimum-version">pin a minimum version</a>.</p>
+        <p>A newly launched model can require a Claude Code version newer than the stable channel serves. To run the model now, move to the latest channel.</p>
+        <p>Homebrew installations choose a channel by cask name instead of this setting: <code>claude-code</code> tracks stable and <code>claude-code@latest</code> tracks latest.</p>
+
+        <h4 id="pin-a-minimum-version">Pin a minimum version</h4>
+        <p>To move a native installation to the <code>"stable"</code> <a href="#configure-release-channel">release channel</a> without a downgrade, set <a href="https://code.claude.com/docs/en/settings-reference#minimumversion" target="_blank" rel="noopener noreferrer"><code>minimumVersion</code></a> to the version you're running. Background auto-updates and <code>claude update</code> refuse to install any version below the minimum.</p>
+        <p>This <code>~/.claude/settings.json</code> switches an installation on version 2.1.323 to stable:</p>
+        <div class="code-block" data-lang="json">
+          <pre><code class="language-json">{
+  "autoUpdatesChannel": "stable",
+  "minimumVersion": "2.1.323"
+}</code></pre>
+          <div class="code-actions">
+            <button class="code-btn" type="button" data-code-info data-tip="json" aria-label="Language: json"><svg class="icon"><use href="#i-info"/></svg></button>
+            <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+            <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this code" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+          </div>
+        </div>
+        <p>The installation stays on 2.1.323 until the stable channel serves a newer version.</p>
+
+        <h3 id="disable-auto-updates">Disable auto-updates</h3>
+        <p>Set <code>DISABLE_AUTOUPDATER</code> to <code>"1"</code> in the <code>env</code> key of your <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">settings.json</a> file:</p>
+        <div class="code-block" data-lang="json">
+          <pre><code class="language-json">{
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  }
+}</code></pre>
+          <div class="code-actions">
+            <button class="code-btn" type="button" data-code-info data-tip="json" aria-label="Language: json"><svg class="icon"><use href="#i-info"/></svg></button>
+            <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+            <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this code" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+          </div>
+        </div>
+        <p>On a native or npm installation, confirm the change took effect by running <code>claude doctor</code> and checking that the <code>Auto-updates</code> line shows <code>disabled (set by env: DISABLE_AUTOUPDATER)</code> instead of <code>enabled</code>.</p>
+        <p><code>DISABLE_AUTOUPDATER</code> only stops the background check; <code>claude update</code> and <code>claude install</code> still work. To block all update paths, including manual updates, set <code>DISABLE_UPDATES</code> instead.</p>
+
+        <h3 id="update-manually">Update manually</h3>
+        <p>To apply an update immediately without waiting for the next background check, run:</p>
+        <div class="code-block" data-lang="bash">
+          <pre><code class="language-bash">claude update</code></pre>
+          <div class="code-actions">
+            <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+            <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+            <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+          </div>
+        </div>
+        <p>When an update installs, the command prints a line that ends with <code>to version &lt;new version&gt;</code>. If you're already on the newest version, it reports <code>Claude Code is up to date (&lt;version&gt;)</code>. Installs managed by Homebrew, WinGet, or apk report <code>Claude is up to date!</code> instead.</p>
+
+        <h2 id="advanced-installation-options">Advanced installation options</h2>
+        <p>These options are for installing a specific version, Linux package managers, npm, network storage, and verifying binary integrity.</p>
+
+        <h3 id="install-a-specific-version">Install a specific version</h3>
+        <p>The native installer accepts either a specific version number or a release channel (<code>latest</code> or <code>stable</code>). The channel you choose at install time becomes your default for auto-updates. See <a href="#configure-release-channel">configure release channel</a> for more information.</p>
+        <p>To install the latest version (default):</p>
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Latest version install command">
+            <button class="tab" type="button" role="tab" id="t2-mac" aria-controls="p2-mac" aria-selected="true">macOS, Linux, WSL</button>
+            <button class="tab" type="button" role="tab" id="t2-ps" aria-controls="p2-ps" aria-selected="false" tabindex="-1">Windows PowerShell</button>
+            <button class="tab" type="button" role="tab" id="t2-cmd" aria-controls="p2-cmd" aria-selected="false" tabindex="-1">Windows CMD</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p2-mac" aria-labelledby="t2-mac">
+            <div class="code-block" data-lang="bash">
+              <pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p2-ps" aria-labelledby="t2-ps" hidden>
+            <div class="code-block" data-lang="powershell">
+              <pre><code class="language-powershell">irm https://claude.ai/install.ps1 | iex</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="powershell" aria-label="Language: powershell"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p2-cmd" aria-labelledby="t2-cmd" hidden>
+            <div class="code-block" data-lang="batch">
+              <pre><code class="language-batch">curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="batch" aria-label="Language: batch"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p>To install the stable version:</p>
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Stable version install command">
+            <button class="tab" type="button" role="tab" id="t3-mac" aria-controls="p3-mac" aria-selected="true">macOS, Linux, WSL</button>
+            <button class="tab" type="button" role="tab" id="t3-ps" aria-controls="p3-ps" aria-selected="false" tabindex="-1">Windows PowerShell</button>
+            <button class="tab" type="button" role="tab" id="t3-cmd" aria-controls="p3-cmd" aria-selected="false" tabindex="-1">Windows CMD</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p3-mac" aria-labelledby="t3-mac">
+            <div class="code-block" data-lang="bash">
+              <pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash -s stable</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p3-ps" aria-labelledby="t3-ps" hidden>
+            <div class="code-block" data-lang="powershell">
+              <pre><code class="language-powershell">&amp; ([scriptblock]::Create((irm https://claude.ai/install.ps1))) stable</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="powershell" aria-label="Language: powershell"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p3-cmd" aria-labelledby="t3-cmd" hidden>
+            <div class="code-block" data-lang="batch">
+              <pre><code class="language-batch">curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd stable &amp;&amp; del install.cmd</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="batch" aria-label="Language: batch"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p>To install a specific version number:</p>
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Specific version install command">
+            <button class="tab" type="button" role="tab" id="t4-mac" aria-controls="p4-mac" aria-selected="true">macOS, Linux, WSL</button>
+            <button class="tab" type="button" role="tab" id="t4-ps" aria-controls="p4-ps" aria-selected="false" tabindex="-1">Windows PowerShell</button>
+            <button class="tab" type="button" role="tab" id="t4-cmd" aria-controls="p4-cmd" aria-selected="false" tabindex="-1">Windows CMD</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p4-mac" aria-labelledby="t4-mac">
+            <div class="code-block" data-lang="bash">
+              <pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash -s 2.1.89</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p4-ps" aria-labelledby="t4-ps" hidden>
+            <div class="code-block" data-lang="powershell">
+              <pre><code class="language-powershell">&amp; ([scriptblock]::Create((irm https://claude.ai/install.ps1))) 2.1.89</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="powershell" aria-label="Language: powershell"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p4-cmd" aria-labelledby="t4-cmd" hidden>
+            <div class="code-block" data-lang="batch">
+              <pre><code class="language-batch">curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd 2.1.89 &amp;&amp; del install.cmd</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="batch" aria-label="Language: batch"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p>To confirm which version installed, run <code>claude --version</code>: the command prints the exact version you passed, such as <code>2.1.89 (Claude Code)</code>.</p>
+
+        <h3 id="install-with-linux-package-managers">Install with Linux package managers</h3>
+        <p>Claude Code publishes signed apt, dnf, and apk repositories. Each repository offers two channels: <code>stable</code> serves a version that is typically about one week old, skipping releases with major regressions, and <code>latest</code> serves every release as soon as it ships. The commands below configure the <code>stable</code> channel, which fits most users.</p>
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Linux package manager">
+            <button class="tab" type="button" role="tab" id="t5-apt" aria-controls="p5-apt" aria-selected="true">apt</button>
+            <button class="tab" type="button" role="tab" id="t5-dnf" aria-controls="p5-dnf" aria-selected="false" tabindex="-1">dnf</button>
+            <button class="tab" type="button" role="tab" id="t5-apk" aria-controls="p5-apk" aria-selected="false" tabindex="-1">apk</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p5-apt" aria-labelledby="t5-apt">
+            <p>For Debian and Ubuntu. The install commands below download the signing key with <code>curl</code> and verify it with <code>gpg</code>, which fresh Debian and Ubuntu installations may not include. Install the prerequisites first:</p>
+            <div class="code-block" data-lang="bash">
+              <pre><code class="language-bash">sudo apt install curl gnupg</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+            <p>Add the signed repository and install Claude Code:</p>
+            <div class="code-block" data-lang="bash">
+              <pre><code class="language-bash">sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://downloads.claude.ai/keys/claude-code.asc | sudo gpg --dearmor -o /etc/apt/keyrings/claude-code.gpg
+echo "deb [signed-by=/etc/apt/keyrings/claude-code.gpg] https://downloads.claude.ai/apt stable main" | sudo tee /etc/apt/sources.list.d/claude-code.list
+sudo apt update
+sudo apt install claude-code</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p5-dnf" aria-labelledby="t5-dnf" hidden>
+            <p>For Fedora and RHEL. Add the signed repository and install Claude Code:</p>
+            <div class="code-block" data-lang="bash">
+              <pre><code class="language-bash">sudo tee /etc/yum.repos.d/claude-code.repo &gt; /dev/null &lt;&lt;'EOF'
+[claude-code]
+name=Claude Code
+baseurl=https://downloads.claude.ai/dnf/stable
+enabled=1
+gpgcheck=1
+gpgkey=https://downloads.claude.ai/keys/claude-code.asc
+EOF
+sudo dnf install claude-code</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p5-apk" aria-labelledby="t5-apk" hidden>
+            <p>For Alpine Linux. Configure the repository and install Claude Code:</p>
+            <div class="code-block" data-lang="bash">
+              <pre><code class="language-bash">echo "https://downloads.claude.ai/apk/stable" | sudo tee -a /etc/apk/repositories
+sudo apk add claude-code</code></pre>
+              <div class="code-actions">
+                <button class="code-btn" type="button" data-code-info data-tip="bash" aria-label="Language: bash"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="code-btn" type="button" data-copy-code aria-label="Copy code" data-tip="Copy"><svg class="icon icon-copy"><use href="#i-copy"/></svg><svg class="icon icon-done"><use href="#i-check"/></svg></button>
+                <button class="code-btn" type="button" data-focus-ask aria-label="Ask about this command" data-tip="Ask"><svg class="icon"><use href="#i-sparkle"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="callout callout-note" role="note">
+          <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+          <div class="callout-body">
+            <p>Package manager installations do not auto-update through Claude Code; updates arrive through your normal system upgrade workflow. After installing, run <code>claude --version</code> to confirm the installation.</p>
+          </div>
+        </aside>
+      </article>
+
+      <nav class="pager" aria-label="Pagination">
+        <a class="pager-link" href="https://code.claude.com/docs/en/admin-setup" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          <span>Administration overview</span>
+        </a>
+        <a class="pager-link pager-next" href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener noreferrer">
+          <span>Authentication</span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </a>
+      </nav>
+    </main>
+
+    <!-- On this page -->
+    <aside class="toc" id="toc" aria-label="On this page">
+      <button class="toc-toggle" type="button" id="tocToggle" aria-label="Collapse table of contents" aria-expanded="true">
+        <svg class="icon icon-sm toc-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toc-head">
+        <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+        <span>On this page</span>
+      </div>
+      <nav class="toc-list" id="tocList">
+        <a class="toc-link lvl2" href="#system-requirements">System requirements</a>
+        <a class="toc-link lvl3" href="#additional-dependencies">Additional dependencies</a>
+        <a class="toc-link lvl2" href="#install-claude-code">Install Claude Code</a>
+        <a class="toc-link lvl3" href="#set-up-on-windows">Set up on Windows</a>
+        <a class="toc-link lvl4" href="#install-on-native-windows">Install on native Windows</a>
+        <a class="toc-link lvl4" href="#install-in-wsl">Install in WSL</a>
+        <a class="toc-link lvl3" href="#alpine-linux-and-musl-based-distributions">Alpine Linux and musl-based distributions</a>
+        <a class="toc-link lvl2" href="#verify-your-installation">Verify your installation</a>
+        <a class="toc-link lvl2" href="#authenticate">Authenticate</a>
+        <a class="toc-link lvl2" href="#update-claude-code">Update Claude Code</a>
+        <a class="toc-link lvl3" href="#auto-updates">Auto-updates</a>
+        <a class="toc-link lvl3" href="#configure-release-channel">Configure release channel</a>
+        <a class="toc-link lvl4" href="#pin-a-minimum-version">Pin a minimum version</a>
+        <a class="toc-link lvl3" href="#disable-auto-updates">Disable auto-updates</a>
+        <a class="toc-link lvl3" href="#update-manually">Update manually</a>
+        <a class="toc-link lvl2" href="#advanced-installation-options">Advanced installation options</a>
+        <a class="toc-link lvl3" href="#install-a-specific-version">Install a specific version</a>
+        <a class="toc-link lvl3" href="#install-with-linux-package-managers">Install with Linux package managers</a>
+      </nav>
+    </aside>
+  </div>
+
+  <!-- Floating ask bar -->
+  <div class="ask-wrap" id="askWrap">
+    <form class="ask-bar" id="askForm" role="search" autocomplete="off">
+      <input class="ask-input" id="askInput" type="text" placeholder="Ask a question" aria-label="Ask a question" autocomplete="off" spellcheck="false">
+      <button class="ask-send" type="submit" aria-label="Ask">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Mobile docs navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <a class="brand" href="#top" aria-label="Claude Code Docs home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+        <span class="brand-name">Claude Code Docs</span>
+      </a>
+      <button class="icon-btn" type="button" id="drawerClose" aria-label="Close navigation">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Search dialog -->
+  <div class="modal-overlay" id="searchModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+      <h2 class="sr-only" id="searchModalTitle">Search documentation</h2>
+      <div class="modal-search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="modal-input" id="searchInput" type="text" placeholder="Search documentation..." autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="searchResults">
+        <kbd class="esc-kbd">Esc</kbd>
+      </div>
+      <p class="modal-hint" id="searchHint">Jump to a section on this page</p>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
+      <div class="modal-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a class="footer-brand" href="#top" aria-label="Claude Code Docs home">
+            <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+            <span>Claude Code Docs</span>
+          </a>
+          <p class="footer-note">Unofficial design study inspired by the Claude Code documentation layout.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <p class="footer-title">Company</p>
+            <ul>
+              <li><a href="https://www.anthropic.com/company" target="_blank" rel="noopener noreferrer">Anthropic</a></li>
+              <li><a href="https://www.anthropic.com/careers" target="_blank" rel="noopener noreferrer">Careers</a></li>
+              <li><a href="https://www.anthropic.com/economic-futures" target="_blank" rel="noopener noreferrer">Economic Futures</a></li>
+              <li><a href="https://www.anthropic.com/research" target="_blank" rel="noopener noreferrer">Research</a></li>
+              <li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">News</a></li>
+              <li><a href="https://trust.anthropic.com/" target="_blank" rel="noopener noreferrer">Trust center</a></li>
+              <li><a href="https://www.anthropic.com/transparency" target="_blank" rel="noopener noreferrer">Transparency</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-title">Help and security</p>
+            <ul>
+              <li><a href="https://www.anthropic.com/supported-countries" target="_blank" rel="noopener noreferrer">Availability</a></li>
+              <li><a href="https://status.anthropic.com/" target="_blank" rel="noopener noreferrer">Status</a></li>
+              <li><a href="https://support.claude.com/" target="_blank" rel="noopener noreferrer">Support center</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-title">Learn</p>
+            <ul>
+              <li><a href="https://academy.claude.com/" target="_blank" rel="noopener noreferrer">Courses</a></li>
+              <li><a href="https://claude.com/partners/mcp" target="_blank" rel="noopener noreferrer">MCP connectors</a></li>
+              <li><a href="https://www.claude.com/customers" target="_blank" rel="noopener noreferrer">Customer stories</a></li>
+              <li><a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener noreferrer">Engineering blog</a></li>
+              <li><a href="https://www.anthropic.com/events" target="_blank" rel="noopener noreferrer">Events</a></li>
+              <li><a href="https://claude.com/partners/powered-by-claude" target="_blank" rel="noopener noreferrer">Powered by Claude</a></li>
+              <li><a href="https://claude.com/partners/services" target="_blank" rel="noopener noreferrer">Service partners</a></li>
+              <li><a href="https://claude.com/programs/startups" target="_blank" rel="noopener noreferrer">Startups program</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-title">Terms and policies</p>
+            <ul>
+              <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
+              <li><a href="https://www.anthropic.com/responsible-disclosure-policy" target="_blank" rel="noopener noreferrer">Disclosure policy</a></li>
+              <li><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Usage policy</a></li>
+              <li><a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener noreferrer">Commercial terms</a></li>
+              <li><a href="https://www.anthropic.com/legal/consumer-terms" target="_blank" rel="noopener noreferrer">Consumer terms</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 Anthropic PBC</span>
+          <a class="social-link" href="https://x.com/AnthropicAI" target="_blank" rel="noopener noreferrer" aria-label="Anthropic on X">
+            <svg class="icon" aria-hidden="true"><use href="#i-x-social"/></svg>
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/company/anthropicresearch" target="_blank" rel="noopener noreferrer" aria-label="Anthropic on LinkedIn">
+            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+          </a>
+        </div>
+        <div class="footer-bottom-right">
+          <span class="footer-disclaimer">Not affiliated with Anthropic · <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">Original page</a></span>
+          <a class="footer-privacy" href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy choices</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
